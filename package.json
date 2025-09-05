@@ -1,0 +1,23 @@
+{
+  "name": "swallow-star-downloader",
+  "version": "1.0.0",
+  "description": "Website downloader video dengan gaya Donghua modern",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "ytdl-core": "^4.11.5"
+  },
+  "keywords": [
+    "downloader",
+    "video",
+    "tiktok",
+    "youtube"
+  ],
+  "author": "Swallow Star Team",
+  "license": "MIT"
+}
