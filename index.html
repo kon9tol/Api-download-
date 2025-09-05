@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swallow Star Downloader</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff3e9d;
+            --secondary: #4a00e0;
+            --accent: #00c2ff;
+            --dark: #1a1a2e;
+            --light: #f8f9ff;
+            --text: #16213e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, #0f3460 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #a1a8d9;
+            margin-bottom: 30px;
+        }
+        
+        .download-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--accent);
+        }
+        
+        .input-group {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .url-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .platform-select {
+            padding: 0 15px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            outline: none;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .download-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            transform: translateY(-2px);
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .option-btn {
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .option-btn.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-color: transparent;
+        }
+        
+        .decoration {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .decoration-1 {
+            top: 10%;
+            left: 5%;
+            font-size: 5rem;
+            color: var(--primary);
+            transform: rotate(-15deg);
+        }
+        
+        .decoration-2 {
+            bottom: 15%;
+            right: 5%;
+            font-size: 4rem;
+            color: var(--accent);
+            transform: rotate(10deg);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .download-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .download-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #a1a8d9;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .url-input, .platform-select, .download-btn {
+                width: 100%;
+                border-radius: 10px;
+                margin-bottom: 10px;
+            }
+            
+            .options {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="decoration decoration-1">❀</div>
+    <div class="decoration decoration-2">✨</div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">Swallow Star</h1>
+            <p class="tagline">Download video dan audio tanpa watermark dari berbagai platform</p>
+        </header>
+        
+        <div class="download-card">
+            <h2 class="card-title">Download Content</h2>
+            
+            <div class="input-group">
+                <input type="text" class="url-input" placeholder="Tempel URL video di sini..." id="urlInput">
+                <select class="platform-select" id="platformSelect">
+                    <option value="tiktok">TikTok</option>
+                    <option value="youtube">YouTube</option>
+                </select>
+                <button class="download-btn" id="downloadBtn">Download</button>
+            </div>
+            
+            <div class="options">
+                <div class="option-btn active" data-format="mp4">Video MP4</div>
+                <div class="option-btn" data-format="mp3">Audio MP3</div>
+            </div>
+            
+            <div class="result" id="downloadResult">
+                <!-- Hasil download akan ditampilkan di sini -->
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Swallow Star Downloader - Layanan download video dan audio tanpa watermark</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const optionButtons = document.querySelectorAll('.option-btn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const urlInput = document.getElementById('urlInput');
+            const platformSelect = document.getElementById('platformSelect');
+            const resultDiv = document.getElementById('downloadResult');
+            
+            // Toggle option buttons
+            optionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.option-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            
+            // Handle download button click
+            downloadBtn.addEventListener('click', async function() {
+                const url = urlInput.value.trim();
+                const platform = platformSelect.value;
+                
+                if (!url) {
+                    showResult('error', 'Silakan masukkan URL video terlebih dahulu.');
+                    return;
+                }
+                
+                // Validasi URL
+                if (!isValidUrl(url)) {
+                    showResult('error', 'Format URL tidak valid. Silakan periksa kembali.');
+                    return;
+                }
+                
+                // Tampilkan loading
+                showResult('loading', 'Memproses permintaan download...');
+                
+                try {
+                    const format = document.querySelector('.option-btn.active').dataset.format;
+                    
+                    // Panggil API untuk mendownload
+                    const response = await fetch('/api/download', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            url: url,
+                            platform: platform,
+                            format: format
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        showResult('success', `Download ${platform} ${format.toUpperCase()} berhasil!<br><br>
+                            <a href="${data.data.downloadUrl}" class="download-link" download>
+                                <i class="fas fa-download"></i> Klik di sini untuk mengunduh
+                            </a>`);
+                    } else {
+                        showResult('error', data.message || 'Terjadi kesalahan saat memproses download.');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showResult('error', 'Terjadi kesalahan. Silakan coba lagi.');
+                }
+            });
+            
+            // Fungsi untuk menampilkan hasil
+            function showResult(type, message) {
+                resultDiv.className = 'result show';
+                
+                if (type === 'error') {
+                    resultDiv.innerHTML = `<div style="color: #ff6b6b; text-align: center;"><i class="fas fa-exclamation-circle"></i> ${message}</div>`;
+                } else if (type === 'loading') {
+                    resultDiv.innerHTML = `<div style="text-align: center;"><i class="fas fa-spinner fa-spin"></i> ${message}</div>`;
+                } else if (type === 'success') {
+                    resultDiv.innerHTML = `<div style="color: #51cf66; text-align: center;"><i class="fas fa-check-circle"></i> ${message}</div>`;
+                }
+            }
+            
+            // Validasi URL sederhana
+            function isValidUrl(string) {
+                try {
+                    new URL(string);
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
